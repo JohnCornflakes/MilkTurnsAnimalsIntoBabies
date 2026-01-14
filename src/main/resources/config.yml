@@ -1,0 +1,5 @@
+# Enables the plugin for hostile mobs
+works-on-hostile-mobs: false
+
+#Enables the plugin for villagers
+works-on-villagers: true
