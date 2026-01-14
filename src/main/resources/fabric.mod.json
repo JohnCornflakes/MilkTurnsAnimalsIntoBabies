@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "milkturnsmobsintobabiesfabric121x",
+  "version": "${version}",
+  "name": "MilkTurnsMobsIntoBabiesFabric121X",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/milkturnsmobsintobabiesfabric121x/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.JohnCornflakes.milkturnsmobsintobabiesfabric121x.client.Milkturnsmobsintobabiesfabric121xDataGenerator"
+    ],
+    "client": [
+      "me.JohnCornflakes.milkturnsmobsintobabiesfabric121x.client.Milkturnsmobsintobabiesfabric121xClient"
+    ],
+    "main": [
+      "me.JohnCornflakes.milkturnsmobsintobabiesfabric121x.Milkturnsmobsintobabiesfabric121x"
+    ]
+  },
+  "mixins": [
+    "milkturnsmobsintobabiesfabric121x.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
