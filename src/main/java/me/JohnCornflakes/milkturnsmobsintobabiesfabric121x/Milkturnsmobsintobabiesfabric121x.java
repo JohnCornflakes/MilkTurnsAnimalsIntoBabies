@@ -83,19 +83,26 @@ public class Milkturnsmobsintobabiesfabric121x implements ModInitializer {
 
                         return ActionResult.FAIL;
                     } else if (entity instanceof PiglinEntity) {
-                        PiglinEntity piglinEntity = (PiglinEntity) entity;
-                        if (piglinEntity.isBaby()) {
+                        if (CONFIG.worksOnPiglins) {
+                            PiglinEntity piglinEntity = (PiglinEntity) entity;
+                            if (piglinEntity.isBaby()) {
+                                world.playSound(null, entity.getBlockPos(), milkFail, SoundCategory.BLOCKS, failVolume, 1.0f);
+                                return ActionResult.PASS;
+                            } else {
+                                if (!player.isCreative()) {
+                                    ItemStack bucket = new ItemStack(Items.BUCKET);
+                                    player.setStackInHand(player.preferredHand, bucket);
+                                }
+                                piglinEntity.setBaby(true);
+                                world.playSound(null, entity.getBlockPos(), milkSuccess, SoundCategory.BLOCKS, 10.0f, 1.0f);
+                                return ActionResult.FAIL;
+                            }
+                        } else {
                             world.playSound(null, entity.getBlockPos(), milkFail, SoundCategory.BLOCKS, failVolume, 1.0f);
                             return ActionResult.PASS;
-                        } else {
-                            if (!player.isCreative()) {
-                                ItemStack bucket = new ItemStack(Items.BUCKET);
-                                player.setStackInHand(player.preferredHand, bucket);
-                            }
-                            piglinEntity.setBaby(true);
-                            world.playSound(null, entity.getBlockPos(), milkSuccess, SoundCategory.BLOCKS, 10.0f, 1.0f);
-                            return ActionResult.FAIL;
                         }
+
+
                     } else if (!(entity instanceof HostileEntity)) {
                         world.playSound(null, entity.getBlockPos(), milkFail, SoundCategory.BLOCKS, failVolume, 1.0f);
                         return ActionResult.FAIL;

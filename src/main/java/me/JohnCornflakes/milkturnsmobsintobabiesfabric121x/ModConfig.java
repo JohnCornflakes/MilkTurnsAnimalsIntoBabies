@@ -11,6 +11,7 @@ import java.nio.file.Path;
 public class ModConfig {
     public boolean worksOnHostiles = true;
     public boolean worksOnVillagers = true;
+    public boolean worksOnPiglins = true;
 
 
     public static ModConfig load() {
